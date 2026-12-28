@@ -131,6 +131,20 @@ def vc(g):
         t=[(x,y-16),(x-16,y+12),(x+16,y+12)]
         o+="".join(c(a,b,8,"af") if k>>i&1 else f'<circle cx="{a}" cy="{b}" r="7" class="bs" stroke-width="3"/>' for i,(a,b) in enumerate(t))
     return o
+def jacobian(g):
+    o=pl([(70,154),(104,6)],"as",8)+pl([(170,154),(136,6)],"as",8)
+    for i in range(6):
+        y=136-i*23; w=(154-y)*34/148; o+=l(70+w,y,170-w,y,"bs",7)
+    return o
+def householder(g): return pl([(24,140),(96,24),(112,140)],"af",0,"Z")+pl([(216,140),(144,24),(128,140)],"bf",0,"Z")+l(120,6,120,154,"as",4)
+def eigen(g):
+    o=""; a=math.radians(-28)
+    for _ in range(120):
+        u,v=g.gauss(0,42),g.gauss(0,13); x,y=120+u*math.cos(a)-v*math.sin(a),80+u*math.sin(a)+v*math.cos(a)
+        if 6<x<234 and 6<y<154: o+=c(x,y,4,"bf")
+    X,Y=math.cos(a),math.sin(a)
+    return o+l(120-88*X,80-88*Y,120+88*X,80+88*Y,"as",6)+l(120+34*Y,80-34*X,120-34*Y,80+34*X,"as",6)
+def kalman(g): return pl([(14,140),(110,140),(110,68)],"af",0,"Z")+pl([(126,140),(230,140),(126,62)],"bf",0,"Z")+l(126,140,163.4,90.1,"as",6)
 def metal(g):
     o="".join(r(120-s*1.45,80-s,s*2.9,s*2,"as" if i%2 else "bs",'stroke-width="6"') for i,s in enumerate((72,58,44,30)))
     return o+r(96,66,20,28,"af")+r(124,66,20,28,"bf")
@@ -150,4 +164,8 @@ def nuclear(g):
     for _ in range(34):
         x=g.uniform(12,84); o+=c(x,80+g.uniform(-1,1)*(50-x*.3),5,"bf")
     return o+"".join(c(x,80,5,"bf") for x in(118,160,200))
+def temujin(g):
+    return (c(62,46,26,"bf")+'<path d="M190 22A26 26 0 1 0 204 66A21 21 0 1 1 190 22Z" class="bf"/>'
+      +'<path d="M4 154V122Q60 96 120 118T236 108V154Z" class="bf"/>'
+      +pl([(82,132),(82,100),(158,100),(158,132)],"af",0,"Z")+'<path d="M76 100Q88 72 114 66H126Q152 72 164 100Z" class="as" stroke-width="5"/>'+r(111,108,18,24,"bf")+l(120,66,120,54,"as",5))
 def draw(i): return globals()[i](random.Random(i+"7"))
