@@ -75,7 +75,7 @@ def atlas():
         pts=[STAR[p["id"]] for p in S(s)]; x0,x1=min(a[0] for a in pts),max(a[0] for a in pts); y0,y1=min(a[1] for a in pts),max(a[1] for a in pts)
         mini = f'<svg class="mini" aria-hidden="true" viewBox="{x0-24} {y0-24} {x1-x0+48} {y1-y0+48}">{edges(s)}' + "".join(spark(STAR[p["id"]][0],STAR[p["id"]][1],15) for p in S(s)) + "</svg>"
         gz += f'<section class="group s-{s}"><header>{mini}<h2>{e(name)}</h2><p>{e(blurb)}</p></header><div class="list">' + "".join(entry(p,"a") for p in S(s)) + "</div></section>"
-    return f'''<header class="mast"><h1>A star atlas of ticks, risk and chance</h1><p>Thirty-four papers and an epic poem by Rohan Shiloh Shah, most of the papers in q/KDB+. Each star is one of them and each constellation a series. The bigger the star, the more of the others link to it. Choose one to see what it connects to.</p></header>{svg}<div class="gaz">{gz}</div>'''
+    return f'''<header class="mast"><h1>A star atlas of ticks, risk and chance</h1><p>Thirty-four papers and an epic poem by Rohan Shiloh, most of the papers in q/KDB+. Each star is one of them and each constellation a series. The bigger the star, the more of the others link to it. Choose one to see what it connects to.</p></header>{svg}<div class="gaz">{gz}</div>'''
 
 # ---------- transit ----------
 LINE = { # path of each line, and its terminus bullet position
@@ -107,7 +107,7 @@ def transit():
     lines = ""
     for s,name,blurb in SERIES:
         lines += f'<section class="group s-{s}" id="line-{s}"><header><h2>{e(name)}</h2><p>{e(blurb)}</p></header><div class="list">' + "".join(entry(p,"t",'<i class="dot"></i>') for p in S(s)) + "</div></section>"
-    return f'''<header class="mast"><h1>Mind the gap between the bid and the ask</h1><p>A network map of thirty-four papers and an epic poem by Rohan Shiloh Shah, most of the papers in q/KDB+. Each line is a series and each station one piece of writing. The large stations are where one series builds on another.</p></header>
+    return f'''<header class="mast"><h1>Mind the gap between the bid and the ask</h1><p>A network map of thirty-four papers and an epic poem by Rohan Shiloh, most of the papers in q/KDB+. Each line is a series and each station one piece of writing. The large stations are where one series builds on another.</p></header>
 <ul class="key">{key}</ul><div class="scroll"><div class="stage"><svg viewBox="0 95 1400 860" role="group" aria-label="Network map of the papers">{o}</svg></div></div><div class="gaz">{lines}</div>'''
 
 # ---------- journal ----------
@@ -118,7 +118,7 @@ def journal():
     for s,name,blurb in SERIES:
         ps = S(s)
         out += f'<section class="group n{len(ps)} s-{s}"><header><h2>{e(name)}</h2><p>{e(blurb)}</p></header><div class="list">' + "".join(entry(p,"j",f'<a class="art" href="{p["page"]}" tabindex="-1" aria-hidden="true">{plate(p)}</a>') for p in ps) + "</div></section>"
-    return f'''<header class="mast"><h1>Rohan Shiloh Shah, collected papers</h1><p>Thirty-four of them, most in q/KDB+, and one epic poem. Each has its own two-ink drawing. Pick one here, or read on.</p></header><nav class="index" aria-label="Papers by picture">{idx}</nav><div class="gaz">{out}</div>'''
+    return f'''<header class="mast"><h1>Rohan Shiloh, collected papers</h1><p>Thirty-four of them, most in q/KDB+, and one epic poem. Each has its own two-ink drawing. Pick one here, or read on.</p></header><nav class="index" aria-label="Papers by picture">{idx}</nav><div class="gaz">{out}</div>'''
 
 rel = "{" + ",".join(f'"{p["id"]}":{p["rel"]!r}' for p in PAPERS).replace("'", '"') + "}"
 page = rd("page.html")
