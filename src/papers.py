@@ -119,7 +119,7 @@ P = [
 ("ecg","else","Twelve Leads, One Table","A paper ECG into q/KDB+","ecg-q","",
  "A photograph of a paper electrocardiogram becomes a sample-level time series in a kdb+ table. The printed grid is the ruler: a Fourier estimate of its pitch turns pixels into seconds and millivolts. Every one of the 8,000 samples is flagged as measured or filled in.",
  ""),
-("nuclear","else","The Nuclear Fuel Bottleneck","An investment analysis of the fuel cycle","qKDB-misc.articles","The%20Nuclear%20Fuel%20Bottleneck%202026.html",
+("nuclear","else","The Nuclear Fuel Bottleneck","An investment analysis of the fuel cycle","nuclear-fuel-bottleneck","",
  "Starts with the physics of fission and follows the fuel. A 40-fold gap between supply of and demand for HALEU, the high-assay uranium fuel, is shaping a $200 billion rebuilding of the West's enrichment infrastructure.",
  ""),
 ("temujin","else","Temüjin & Borte","An epic in heroic couplets, by Shiloh & Rohan","genghis","",
