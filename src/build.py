@@ -25,7 +25,7 @@ def entry(p, v, extra="", tag="h3"):
 
 # ---------- atlas ----------
 FIG = {"exec":("The Arrow",80,110),"risk":("The Arc",650,250),"weights":("The Scales",1122,212),"mcmc":("The Wanderer",70,765),
-       "maths":("The Triangle",925,572),"machine":("The Ladder",1105,455),"else":("The Strays",1215,780)}
+       "maths":("The Triangle",893,574),"machine":("The Ladder",1105,455),"else":("The Strays",1215,780)}
 STAR = { # x, y, label side, label lines
 "lifecycle":(90,215,"b","Order & Trade|Lifecycle"),"fill":(225,185,"t","Anatomy of a Fill"),"sharded":(370,150,"t","Sharded Ticks"),"watched":(345,275,"b","Watched Ticks"),
 "var":(520,280,"b","Market Risk VaR"),"xva":(610,165,"l","xVA"),"pretrade":(730,115,"t","Pre-Trade Risk"),"path":(850,165,"r","Path Risk"),"cash":(930,280,"b","Intraday Liquidity"),
@@ -33,10 +33,10 @@ STAR = { # x, y, label side, label lines
 "mh":(100,520,"b","Metropolis–Hastings"),"gibbs":(190,425,"t","Gibbs Sampling"),"grad":(265,560,"b","Gradients"),"slice":(385,455,"t","Slice & Tempering"),"flow":(440,610,"r","Order-Flow|Models"),"particle":(315,690,"b","Latent States, Online"),
 "autodiff":(680,430,"r","Automatic Differentiation"),"jacobian":(680,520,"l","Jacobian"),"cholesky":(680,610,"l","Cholesky"),"givens":(680,700,"l","Givens Rotation"),
 "householder":(790,700,"b","Householder"),"reg":(900,700,"t","Regularization"),"vc":(1010,700,"b","VC Theory"),"kalman":(900,610,"r","Kalman Filter"),"eigen":(790,520,"r","Eigen & SVD"),
-"metal":(1020,430,"t","Close to the Metal"),"beyond":(1140,515,"b","Beyond 3.x"),"cuda":(1290,470,"b","GPU Compute"),
+"beyond":(450,245,"b","Beyond 3.x"),"wire":(1020,430,"t","Below the Wire"),"metal":(1140,515,"b","Close to the Metal"),"cuda":(1290,470,"b","GPU Compute"),
 "temujin":(1010,800,"b","Temüjin & Borte"),"ecg":(1150,730,"b","Twelve Leads"),"nuclear":(1310,660,"t","Nuclear Fuel|Bottleneck")}
-EDGE = {"exec":["lifecycle fill sharded","fill watched"],"risk":["var xva pretrade path cash"],"weights":["motion errorbars bayeshidden hidden motion"],
- "mcmc":["mh gibbs grad slice flow particle"],"maths":["autodiff jacobian cholesky givens householder reg vc kalman eigen autodiff"],"machine":["metal beyond cuda"],"else":["temujin ecg nuclear"]}
+EDGE = {"exec":["lifecycle fill sharded beyond","fill watched"],"risk":["var xva pretrade path cash"],"weights":["motion errorbars bayeshidden hidden motion"],
+ "mcmc":["mh gibbs grad slice flow particle"],"maths":["autodiff jacobian cholesky givens householder reg vc kalman eigen autodiff"],"machine":["wire metal cuda"],"else":["temujin ecg nuclear"]}
 
 def label(x, y, side, txt, off, lh=19):
     L = txt.split("|"); n = len(L)
@@ -75,20 +75,20 @@ def atlas():
         pts=[STAR[p["id"]] for p in S(s)]; x0,x1=min(a[0] for a in pts),max(a[0] for a in pts); y0,y1=min(a[1] for a in pts),max(a[1] for a in pts)
         mini = f'<svg class="mini" aria-hidden="true" viewBox="{x0-24} {y0-24} {x1-x0+48} {y1-y0+48}">{edges(s)}' + "".join(spark(STAR[p["id"]][0],STAR[p["id"]][1],15) for p in S(s)) + "</svg>"
         gz += f'<section class="group s-{s}"><header>{mini}<h2>{e(name)}</h2><p>{e(blurb)}</p></header><div class="list">' + "".join(entry(p,"a") for p in S(s)) + "</div></section>"
-    return f'''<header class="mast"><h1>A star atlas of ticks, risk and chance</h1><p>Thirty-three papers and an epic poem by Rohan Shiloh Shah, most of the papers in q/KDB+. Each star is one of them and each constellation a series. The bigger the star, the more of the others link to it. Choose one to see what it connects to.</p></header>{svg}<div class="gaz">{gz}</div>'''
+    return f'''<header class="mast"><h1>A star atlas of ticks, risk and chance</h1><p>Thirty-four papers and an epic poem by Rohan Shiloh Shah, most of the papers in q/KDB+. Each star is one of them and each constellation a series. The bigger the star, the more of the others link to it. Choose one to see what it connects to.</p></header>{svg}<div class="gaz">{gz}</div>'''
 
 # ---------- transit ----------
 LINE = { # path of each line, and its terminus bullet position
 "exec":"M130 300H1190","weights":"M420 300L540 180H1260","mcmc":"M420 300V560L500 640H1040","maths":"M560 640V680L640 760H1290A70 70 0 0 1 1290 900H690",
 "risk":"M620 460H1130Q1190 460 1190 400V300","machine":"M1320 400V580L1260 640H1040","else":"M130 440V760"}
 STN = {
-"lifecycle":(130,300,"t","Order & Trade|Lifecycle"),"fill":(420,300,"tl","Anatomy|of a Fill"),"sharded":(790,300,"b","Sharded Ticks"),"watched":(1190,300,"r","Watched Ticks"),
+"lifecycle":(130,300,"t","Order & Trade|Lifecycle"),"fill":(420,300,"tl","Anatomy|of a Fill"),"sharded":(680,300,"b","Sharded Ticks"),"beyond":(935,300,"t","Beyond 3.x"),"watched":(1190,300,"r","Watched Ticks"),
 "motion":(620,180,"t","Weights in Motion"),"errorbars":(820,180,"b","Weights with|Error Bars"),"hidden":(1030,180,"t","Weights with a|Hidden State"),"bayeshidden":(1260,180,"b","Bayesian Weights|with a Hidden State"),
 "mh":(420,410,"l","Metropolis–|Hastings"),"gibbs":(420,520,"l","Gibbs Sampling"),"grad":(560,640,"t","Gradients"),"slice":(730,640,"b","Slice & Tempering"),"flow":(880,640,"t","Order-Flow|Models"),"particle":(1040,640,"b","Latent States,|Online"),
 "autodiff":(690,760,"b","Automatic|Differentiation"),"jacobian":(840,760,"t","Jacobian"),"cholesky":(980,760,"b","Cholesky"),"householder":(1120,760,"t","Householder"),"givens":(1260,760,"b","Givens|Rotation"),
 "eigen":(1220,900,"b","Eigen & SVD"),"kalman":(1050,900,"t","Kalman Filter"),"reg":(870,900,"b","Regularization"),"vc":(690,900,"t","VC Theory"),
 "var":(620,460,"t","Market|Risk VaR"),"xva":(745,460,"b","xVA"),"pretrade":(870,460,"t","Pre-Trade|Risk"),"path":(990,460,"b","Path Risk"),"cash":(1110,460,"t","Intraday|Liquidity"),
-"metal":(1320,400,"l","Close to|the Metal"),"beyond":(1320,520,"l","Beyond 3.x"),"cuda":(1190,640,"b","GPU|Compute"),
+"wire":(1320,400,"l","Below|the Wire"),"metal":(1320,520,"l","Close to|the Metal"),"cuda":(1190,640,"b","GPU|Compute"),
 "temujin":(130,440,"r","Temüjin|& Borte"),"ecg":(130,600,"r","Twelve|Leads"),"nuclear":(130,760,"r","Nuclear Fuel|Bottleneck")}
 CHANGE = {"fill","grad","particle","watched"}
 def transit():
@@ -107,7 +107,7 @@ def transit():
     lines = ""
     for s,name,blurb in SERIES:
         lines += f'<section class="group s-{s}" id="line-{s}"><header><h2>{e(name)}</h2><p>{e(blurb)}</p></header><div class="list">' + "".join(entry(p,"t",'<i class="dot"></i>') for p in S(s)) + "</div></section>"
-    return f'''<header class="mast"><h1>Mind the gap between the bid and the ask</h1><p>A network map of thirty-three papers and an epic poem by Rohan Shiloh Shah, most of the papers in q/KDB+. Each line is a series and each station one piece of writing. The large stations are where one series builds on another.</p></header>
+    return f'''<header class="mast"><h1>Mind the gap between the bid and the ask</h1><p>A network map of thirty-four papers and an epic poem by Rohan Shiloh Shah, most of the papers in q/KDB+. Each line is a series and each station one piece of writing. The large stations are where one series builds on another.</p></header>
 <ul class="key">{key}</ul><div class="scroll"><div class="stage"><svg viewBox="0 95 1400 860" role="group" aria-label="Network map of the papers">{o}</svg></div></div><div class="gaz">{lines}</div>'''
 
 # ---------- journal ----------
@@ -118,7 +118,7 @@ def journal():
     for s,name,blurb in SERIES:
         ps = S(s)
         out += f'<section class="group n{len(ps)} s-{s}"><header><h2>{e(name)}</h2><p>{e(blurb)}</p></header><div class="list">' + "".join(entry(p,"j",f'<a class="art" href="{p["page"]}" tabindex="-1" aria-hidden="true">{plate(p)}</a>') for p in ps) + "</div></section>"
-    return f'''<header class="mast"><h1>Rohan Shiloh Shah, collected papers</h1><p>Thirty-three of them, most in q/KDB+, and one epic poem. Each has its own two-ink drawing. Pick one here, or read on.</p></header><nav class="index" aria-label="Papers by picture">{idx}</nav><div class="gaz">{out}</div>'''
+    return f'''<header class="mast"><h1>Rohan Shiloh Shah, collected papers</h1><p>Thirty-four of them, most in q/KDB+, and one epic poem. Each has its own two-ink drawing. Pick one here, or read on.</p></header><nav class="index" aria-label="Papers by picture">{idx}</nav><div class="gaz">{out}</div>'''
 
 rel = "{" + ",".join(f'"{p["id"]}":{p["rel"]!r}' for p in PAPERS).replace("'", '"') + "}"
 page = rd("page.html")

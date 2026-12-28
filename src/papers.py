@@ -3,12 +3,12 @@ IO = "https://rohanshiloh.github.io/"
 GH = "https://github.com/rohanshiloh/"
 
 SERIES = [
- ("exec", "The Execution Trilogy, and its watchman", "How an order becomes a fill, how to measure it, and how to build the stack that does both."),
+ ("exec", "The Execution Trilogy, and its companions", "How an order becomes a fill, how to measure it, and how to build the stack that does both. Then a watchman for the stack, and a guide to its language."),
  ("risk", "Day, Life, Order, Path & Cash", "Five clocks for the same question: what can go wrong, and by when?"),
  ("weights", "The Weights Quartet", "One portfolio, solved four times, with less taken for granted each time."),
  ("mcmc", "MCMC Sampling with q/KDB+", "Six chapters, from a dozen-line sampler to one that keeps up with the tape."),
  ("maths", "The Mathematics Underneath", "The calculus, linear algebra and learning theory the other papers lean on."),
- ("machine", "The Machine and the Language", "The hardware beneath q, the grammar on top of it, and a GPU down the wire."),
+ ("machine", "The Hardware Trilogy", "The wire a tick arrives on, the metal q runs on, and the card that does the heavy sums."),
  ("else", "Further Afield", "Two papers and an epic poem, with no tickerplant in sight."),
 ]
 
@@ -23,6 +23,9 @@ P = [
 ("sharded","exec","Sharded Ticks, Segmented History","Throughput and latency in q/KDB+","tickerplant.ai","",
  "Two independent tick chains split the symbol universe, A–M and N–Z, each with its own tickerplant, in-memory RDB and write-down process. A shared segmented history and a symbol-routing gateway sit on top. A synthetic feed offers about 53,000 rows a second, and the paper measures what actually arrives.",
  "lifecycle fill"),
+("beyond","exec","Beyond 3.x","New grammar for an old language","kdb-nouvelle","",
+ "Between kdb+ 3.5 and KDB-X, q gained dictionary literals, assignments that take values apart, functions that refuse bad arguments, and a module system. It also became stricter, and some old code now stops with an error. Every claim is a lab, set beside what the same line did before.",
+ "lifecycle fill sharded"),
 ("watched","exec","Watched Ticks, Measured Lag","Observability and alerting in q/KDB+","tick-watch","",
  "One slow subscriber can fill a tickerplant's memory, and a standard tick stack won't warn you. A single q file, loaded by every process, feeds Prometheus, Grafana and Alertmanager. The alerts come back into q as a table, and the stack's own code doesn't change.",
  "lifecycle fill sharded"),
@@ -103,15 +106,15 @@ P = [
  "A neural network can always be made to fit the past. Whether that says anything about the future depends on one integer, the VC-dimension. The paper proves it with abstract algebra, using a quotient ring and a group, and checks every finite claim in a page of q.",
  ""),
 
-("metal","machine","Close to the Metal","x86, NUMA and Linux beneath q/kdb+","close-to-the-metal","",
+("wire","machine","Below the Wire","Part I, The Wire: kernel bypass and fast packets","kernel-bypass-primer","",
+ "Before a tick reaches a tickerplant it arrives at a network card as a packet, and the operating system takes several microseconds to pass it on. Starting from an office mailroom, this explains where that time goes and how trading systems avoid it. Four small labs in C test the claims on macOS and Linux, and a lock-free ring wins on one and loses on the other.",
+ "sharded metal cuda"),
+("metal","machine","Close to the Metal","Part II, The Metal: x86, NUMA and Linux beneath q/kdb+","close-to-the-metal","",
  "The hardware under a q process, from one core outwards: caches, memory channels, the other socket, the network and the disks. It gives the Linux and q commands that show what the machine is doing, make it faster, and warn you when it starts to fail.",
- "cuda"),
-("beyond","machine","Beyond 3.x","New grammar for an old language","kdb-nouvelle","",
- "Between kdb+ 3.5 and KDB-X, q gained dictionary literals, assignments that take values apart, functions that refuse bad arguments, and a module system. It also became stricter, and some old code now stops with an error. Every claim is a lab, set beside what the same line did before.",
- "lifecycle fill sharded"),
-("cuda","machine","General-Purpose GPU Compute from q/KDB+","Monte Carlo, linear algebra and particle filters","cuda-q","",
+ "wire cuda"),
+("cuda","machine","General-Purpose GPU Compute from q/KDB+","Part III, The Card: Monte Carlo, linear algebra and particle filters","cuda-q","",
  "One connector sends work from q on a Mac to a rented NVIDIA card, where each new task is a new kernel and one line of q. It takes on the heavy loops from four other papers: the particle filter, Monte Carlo VaR, xVA exposure and the path bootstrap. The rule: a GPU at the end of a wire pays only when a job computes a great deal for every byte it sends.",
- "fill var xva path errorbars bayeshidden mh slice particle cholesky metal"),
+ "fill var xva path errorbars bayeshidden mh slice particle cholesky wire metal"),
 
 ("ecg","else","Twelve Leads, One Table","A paper ECG into q/KDB+","ecg-q","",
  "A photograph of a paper electrocardiogram becomes a sample-level time series in a kdb+ table. The printed grid is the ruler: a Fourier estimate of its pitch turns pixels into seconds and millivolts. Every one of the 8,000 samples is flagged as measured or filled in.",
