@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-look="atlas" data-theme="light">
+<html lang="en" data-look="transit" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,13 +12,13 @@
 <script>
 (function(){var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},r=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)");
 var l=new URLSearchParams(location.search).get("look")||g("sum-look"),t=g("sum-theme");
-r.dataset.look=/^(atlas|transit|journal)$/.test(l)?l:"atlas";r.dataset.pick=/^(light|dark)$/.test(t)?t:"auto";
+r.dataset.look=/^(atlas|transit|journal)$/.test(l)?l:"transit";r.dataset.pick=/^(light|dark)$/.test(t)?t:"auto";
 r.dataset.theme=r.dataset.pick==="auto"?(q.matches?"dark":"light"):r.dataset.pick})();
 </script>
 </head>
 <body>
 <div class="bar">
-<div class="seg looks" role="group" aria-label="Look"><button data-look-to="atlas">Star atlas</button><button data-look-to="transit">Transit map</button><button data-look-to="journal">Journal</button></div>
+<div class="seg looks" role="group" aria-label="Look"><button data-look-to="transit">Transit map</button><button data-look-to="atlas">Star atlas</button><button data-look-to="journal">Journal</button></div>
 <div class="seg themes" role="group" aria-label="Theme"><button data-theme-to="light">Light</button><button data-theme-to="dark">Dark</button><button data-theme-to="auto">Auto</button></div>
 </div>
 <main>
